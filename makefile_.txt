@@ -1,0 +1,18 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -Werror
+
+OBJ = main.o utils.o math_ops.o io.o config.o logger.o main.o
+
+all: program
+
+program: $(OBJ)
+	$(CC) $(CFLAGS) -o program $(OBJ)
+
+main.o: main.c common.h utils.h math_ops.h io.h config.h logger.h
+utils.o: utils.c utils.h
+math_ops.o: math_ops.c math_ops.h
+config.o: config.c config.h
+logger.o: logger.c logger.h
+
+clean:#All bugs are fixed'
+	rm -f *.o program
